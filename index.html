@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Family Tree, an Android app for Indian families</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Map your family on your phone: tree, profiles, timeline and map. English and Hindi, no login, works offline. Free trial for Android.">
+<meta property="og:title" content="Family Tree for Android">
+<meta property="og:description" content="Tree, profiles, timeline and map for Indian families. English and Hindi, no login.">
+<link rel="icon" href="www/art/ring.svg">
+<style>
+@font-face{font-family:Anek;src:url(www/fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-08FF,U+2000-20FF}
+@font-face{font-family:Anek;src:url(www/fonts/anek-devanagari.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F}
+:root{--ink:#2a1722;--soft:#65525e;--o:#c2185f;--f:#2c3f96;--m:#0f7462;--p:#a85d00;--gold:#ffc53d;--pale:#f8f3f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 19px/1.5 Anek,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+.w{max-width:1080px;margin:auto;padding-inline:24px}
+a{color:var(--o)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:3px}
+.print{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--c)}
+.print::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--i) center top/104px;opacity:.2}
+.print h1,.print p,.print small,.print b,.try,.sides div{text-shadow:0 0 14px var(--c),0 0 6px var(--c)}
+.print::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url(www/art/border.svg) center bottom/24px 18px repeat-x}
+.o{--c:var(--o);--i:url(www/art/o.svg)}.f{--c:var(--f);--i:url(www/art/f.svg)}.m{--c:var(--m);--i:url(www/art/m.svg)}.p{--c:var(--p);--i:url(www/art/p.svg)}
+
+header .toran{height:76px;background:url(www/art/toran.svg) center top/96px 76px repeat-x;animation:hang .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes hang{0%{transform:translateY(-100%)}}
+header .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
+header .say{padding:36px 0 84px;align-self:center}
+h1{font-size:clamp(46px,7vw,82px);line-height:1;font-weight:750;letter-spacing:-.02em}
+header p{font-size:22px;line-height:1.42;margin-top:20px;max-width:30ch}
+header small{display:block;margin-top:14px;font-size:17px}
+.get{display:inline-block;margin-top:28px;padding:15px 30px;border-radius:30px;background:#fff;color:var(--o);font-weight:700;font-size:20px;text-decoration:none;transition:transform .18s}
+.get:hover{transform:translateY(-2px)}.get:active{transform:scale(.97)}
+.try{color:#fff;font-weight:600;display:inline-block;margin:28px 0 0 20px}
+.shot{display:block;width:100%;height:auto;border-radius:26px;border:7px solid var(--ink);background:#fff}
+header .shot{max-width:330px;margin:20px auto -120px;height:auto}
+
+section{padding:88px 0 0}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.1;font-weight:700}
+h3{font-size:23px;line-height:1.2;font-weight:650}
+.lead{max-width:58ch;margin-top:12px;color:var(--soft)}
+.sides{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-radius:24px;overflow:hidden}
+.sides div{padding:108px 20px 38px}
+.sides b{display:block;font-size:22px;line-height:1.2}
+.see{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 26px;margin-top:36px}
+.see h3{margin-top:18px}.see p{color:var(--soft);font-size:17px;margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two ol,.two ul{padding-left:1.2em;margin-top:18px;display:grid;gap:11px}
+.two li::marker{color:var(--o);font-weight:700}
+.note{background:var(--pale);border-radius:20px;padding:24px 26px;margin-top:44px}
+footer{margin-top:96px;padding:44px 0 58px}
+footer a{color:#fff}footer p+p{margin-top:8px;font-size:17px}
+@media(max-width:900px){.see{grid-template-columns:1fr 1fr}.sides{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){header .w,.two{grid-template-columns:1fr;gap:0}header .say{padding:30px 0 8px}header .shot{max-width:270px;margin-top:32px}.try{margin-left:0;display:block;margin-top:18px}.two>div+div{margin-top:52px}section{padding-top:68px}}
+@media(max-width:480px){.see{gap:30px 16px}.see .shot{border-width:5px;border-radius:18px}.sides div{padding:84px 16px 34px}.w{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="print o">
+  <div class="toran"></div>
+  <div class="w">
+    <div class="say">
+      <h1>Family Tree</h1>
+      <p>An Android app to map your family: who everyone is, how they are related, and where their lives took them.</p>
+      <a class="get" href="https://github.com/hvsharma63/family-tree-app/releases/download/trial-2/family-tree.apk">Download for Android</a>
+      <a class="try" href="www/">Try it in your browser</a>
+      <small>Free trial version. 3.6 MB, Android 6.0 or newer.</small>
+    </div>
+    <img class="shot" src="site/shots/tree.webp" width="750" height="1520" alt="The tree screen, showing grandparents, parents and children joined by coloured lines">
+  </div>
+</header>
+
+<main class="w">
+  <section>
+    <h2>Every side of the family has its own colour</h2>
+    <p class="lead">A person keeps the same colour everywhere in the app, so you always know which side they belong to. Each side’s pattern fills its profiles and birthday cards.</p>
+    <div class="sides">
+      <div class="print f"><b>Father’s side</b>Paisley</div>
+      <div class="print m"><b>Mother’s side</b>Lotus</div>
+      <div class="print o"><b>Your own</b>Marigold</div>
+      <div class="print p"><b>By marriage</b>Paired leaves</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you can do</h2>
+    <div class="see">
+      <div><img class="shot" loading="lazy" src="site/shots/profile.webp" width="750" height="1520" alt="A profile with a marigold ring around the photo"><h3>Profiles</h3><p>Photo, dates, work, gotra, native village, kuldevi, languages and phone number.</p></div>
+      <div><img class="shot" loading="lazy" src="site/shots/people.webp" width="750" height="1520" alt="The people list with the next birthday at the top"><h3>Birthdays</h3><p>See who is next. Turn on reminders for birthdays and anniversaries.</p></div>
+      <div><img class="shot" loading="lazy" src="site/shots/timeline.webp" width="750" height="1520" alt="A timeline of births, weddings and moves"><h3>Timeline</h3><p>Births, weddings, moves, studies and jobs, in order, for everyone or one person.</p></div>
+      <div><img class="shot" loading="lazy" src="site/shots/map.webp" width="750" height="1520" alt="A map of where the family lives"><h3>Map</h3><p>Play through the years and watch where the family lived and moved.</p></div>
+    </div>
+    <p class="lead" style="margin-top:36px">The tree handles remarriage, separation, adoption, half-brothers and half-sisters, and single parents. You can share it as a picture or PDF, undo changes, and use the whole app in English or हिन्दी.</p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Install it</h2>
+      <ol>
+        <li>On your phone, tap <a href="https://github.com/hvsharma63/family-tree-app/releases/download/trial-2/family-tree.apk">Download for Android</a>.</li>
+        <li>Open the downloaded file.</li>
+        <li>Android will ask to allow installs from your browser. Allow it.</li>
+        <li>Play Protect may show a warning, because the app is not on the Play Store yet.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Your family stays with you</h2>
+      <ul>
+        <li>There is no login and no account.</li>
+        <li>The family you enter is stored only on your phone.</li>
+        <li>The app has no ads and no tracking.</li>
+        <li>If you lose the phone, you lose the tree, so save a backup from Settings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="note"><h3>This is a trial version</h3><p>To move to the final version you will have to uninstall this one, which deletes the family you entered. Save a backup first, then restore it in the new version.</p></div>
+</main>
+
+<footer class="print o"><div class="w">
+  <p>Found a problem or have an idea? <a href="https://github.com/hvsharma63/family-tree-app/issues">Tell us on GitHub</a>.</p>
+  <p>The family in the pictures is made up. <a href="https://github.com/hvsharma63/family-tree-app">See the code</a>.</p>
+</div></footer>
+</body>
+</html>
