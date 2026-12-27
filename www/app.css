@@ -259,3 +259,33 @@ input:focus:not([type=range]),select:focus{border-color:var(--act);outline:none}
 .hello .body{flex:1 0 auto;max-height:none;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px calc(24px + var(--bot));align-content:start;gap:14px;margin-top:14px;overflow:visible}
 .hello .body h2{font-size:29px;font-weight:700}.hello form{gap:14px}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* ---------- Indian motifs: one print per side of the family ---------- */
+:root{--f:#2c3f96;--f2:#e1e6f7;--m:#0f7462;--m2:#d3ede6;--p:#a85d00}
+@media(prefers-color-scheme:dark){:root{--f:#6078d6;--f2:#232c50;--m:#23917b;--m2:#123a32;--p:#c27a1c}}
+.s-o{--print:url(art/o.svg)}.s-f{--print:url(art/f.svg)}.s-m{--print:url(art/m.svg)}.s-p{--print:url(art/p.svg)}
+.hero,.next,.seed{position:relative;isolation:isolate;overflow:hidden}
+.hero::before,.next::before,.seed::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--print) center top/92px;opacity:.2}
+.hero::after,.next::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url(art/border.svg) center bottom/24px 18px repeat-x;z-index:-1}
+.hero{padding-bottom:40px}
+.panel{border-radius:0;margin-top:0}
+.hero .pic{width:148px;height:148px;font-size:54px;box-shadow:0 0 0 5px var(--c);grid-area:1/1;margin:20px 0 26px}
+.petals{grid-area:1/1;align-self:center;width:206px;height:206px;margin:-9px 0 -3px;background:url(art/ring.svg) center/contain no-repeat}
+.hero{padding-top:calc(44px + var(--top))}
+.hero h2,.hero p,.hero .side{text-shadow:0 0 12px var(--c),0 0 5px var(--c)}
+.side{background:var(--c);box-shadow:0 0 0 1.5px #ffc53d}
+.next{padding-bottom:34px}.next strong{text-shadow:0 0 8px var(--c)}
+.node.on .pic{box-shadow:0 0 0 3px var(--bg);z-index:1}
+.node.on::before{content:"";position:absolute;left:50%;top:35px;width:112px;height:112px;margin:-56px 0 0 -56px;background:url(art/ring.svg) center/contain no-repeat;animation:bloom .7s .15s cubic-bezier(.3,1.3,.5,1) backwards}
+.node.on b{margin-top:14px}
+@keyframes bloom{0%{transform:scale(.6) rotate(-60deg);opacity:0}}
+.toran{display:block;height:58px;background:url(art/toran.svg) center top/73px 58px repeat-x}
+.next{margin-top:2px}.toran+.next{margin-top:-2px}
+.seed{--print:url(art/o.svg)}
+.seed .toran{position:absolute;top:var(--top);left:0;right:0;animation:hang .9s cubic-bezier(.3,1.35,.5,1)}
+@keyframes hang{0%{transform:translateY(-100%)}}
+.seed svg{height:calc(100% - 50px);align-self:end}
+.bud circle:first-child{fill:var(--o)}
+#h-i{width:76px;height:76px;font-size:29px;bottom:5%}
+
+#main>.strip,.maptop{position:relative;z-index:1}.maptop{position:absolute}

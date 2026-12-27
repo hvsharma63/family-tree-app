@@ -43,13 +43,13 @@ function plan() { return planning = planning.then(async () => { // replaces ever
 async function askReminders() { if (!NATIVE) return 'browser'; const s = await Notes.requestPermissions(); return s.display === 'granted' ? 'ok' : 'denied'; }
 
 /* ---------- a picture or PDF of the tree ---------- */
-const INKS = { o: '#c2185f', f: '#3450a8', m: '#1c7a5a', p: '#a86200' };
+const INKS = { o: '#c2185f', f: '#2c3f96', m: '#0f7462', p: '#a85d00' };
 async function drawPicture(focus, everyone, hide) {
   const t = layout(focus, everyone, false), pad = 60, head = 90, W = t.w + pad * 2, H = t.h + pad * 2 + head, k = Math.min(2.5, 7000 / Math.max(W, H), Math.sqrt(16e6 / (W * H)));
   const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const x = c.getContext('2d'); x.scale(k, k);
   await Promise.all(['600 15px Anek', '650 30px Anek'].map(f => document.fonts.load(f, 'Aअ')));
   const img = {}; await Promise.all(t.nodes.map(({ p }) => new Promise(ok => { if (!photos[p.photo] || (hide && living(p))) return ok(); const i = new Image(); i.onload = () => { img[p.id] = i; ok(); }; i.onerror = ok; i.src = photos[p.photo]; })));
-  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#2a1722'; x.font = '650 30px Anek, sans-serif'; x.fillText(db.name, pad, pad + 24); x.translate(pad, pad + head); x.lineWidth = 2; x.strokeStyle = '#b9a8b2';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); [[0, 0], [H - 26, 1]].forEach(([y, up]) => { x.fillStyle = INKS.o; x.fillRect(0, y, W, 26); x.fillStyle = '#ffc53d'; for (let i = 0; i < W; i += 20) { x.beginPath(); x.moveTo(i, y + (up ? 21 : 5)); x.lineTo(i + 10, y + (up ? 7 : 19)); x.lineTo(i + 20, y + (up ? 21 : 5)); x.fill(); } }); x.fillStyle = '#2a1722'; x.font = '650 30px Anek, sans-serif'; x.fillText(db.name, pad, pad + 24); x.translate(pad, pad + head); x.lineWidth = 2; x.strokeStyle = '#b9a8b2';
   t.paths.forEach(l => { x.setLineDash(l.dash ? [6, 5] : []); x.lineWidth = 2.5; x.strokeStyle = INKS[l.side]; x.stroke(new Path2D(l.d)); }); x.setLineDash([]); x.textAlign = 'center';
   t.nodes.forEach(({ p, x: l, y }) => {
     const cx = l + NW / 2, cy = y + PIC / 2, masked = hide && living(p); x.save(); x.beginPath(); x.arc(cx, cy, PIC / 2, 0, 7); x.fillStyle = living(p) ? INKS[sideOf(p)] : '#fff'; x.strokeStyle = INKS[sideOf(p)]; x.fill();
