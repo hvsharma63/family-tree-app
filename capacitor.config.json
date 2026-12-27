@@ -1,0 +1,7 @@
+{
+  "appId": "app.familytree.mobile",
+  "appName": "Family Tree",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" },
+  "plugins": { "LocalNotifications": { "smallIcon": "ic_stat_tree", "iconColor": "#B8135A" } }
+}
