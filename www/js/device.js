@@ -43,16 +43,17 @@ function plan() { return planning = planning.then(async () => { // replaces ever
 async function askReminders() { if (!NATIVE) return 'browser'; const s = await Notes.requestPermissions(); return s.display === 'granted' ? 'ok' : 'denied'; }
 
 /* ---------- a picture or PDF of the tree ---------- */
+const INKS = { o: '#c2185f', f: '#3450a8', m: '#1c7a5a', p: '#a86200' };
 async function drawPicture(focus, everyone, hide) {
   const t = layout(focus, everyone, false), pad = 60, head = 90, W = t.w + pad * 2, H = t.h + pad * 2 + head, k = Math.min(2.5, 7000 / Math.max(W, H), Math.sqrt(16e6 / (W * H)));
   const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); const x = c.getContext('2d'); x.scale(k, k);
   await Promise.all(['600 15px Anek', '650 30px Anek'].map(f => document.fonts.load(f, 'Aअ')));
   const img = {}; await Promise.all(t.nodes.map(({ p }) => new Promise(ok => { if (!photos[p.photo] || (hide && living(p))) return ok(); const i = new Image(); i.onload = () => { img[p.id] = i; ok(); }; i.onerror = ok; i.src = photos[p.photo]; })));
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#2a1722'; x.font = '650 30px Anek, sans-serif'; x.fillText(db.name, pad, pad + 24); x.translate(pad, pad + head); x.lineWidth = 2; x.strokeStyle = '#b9a8b2';
-  t.paths.forEach(l => { x.setLineDash(l.dash ? [6, 5] : []); x.stroke(new Path2D(l.d)); }); x.setLineDash([]); x.textAlign = 'center';
+  t.paths.forEach(l => { x.setLineDash(l.dash ? [6, 5] : []); x.lineWidth = 2.5; x.strokeStyle = INKS[l.side]; x.stroke(new Path2D(l.d)); }); x.setLineDash([]); x.textAlign = 'center';
   t.nodes.forEach(({ p, x: l, y }) => {
-    const cx = l + NW / 2, cy = y + PIC / 2, masked = hide && living(p); x.save(); x.beginPath(); x.arc(cx, cy, PIC / 2, 0, 7); x.fillStyle = living(p) ? '#f4eff2' : '#fff'; x.fill();
-    if (img[p.id]) { x.clip(); x.drawImage(img[p.id], cx - PIC / 2, y, PIC, PIC); } else { if (!living(p)) { x.lineWidth = 2; x.stroke(); } if (!masked) { x.fillStyle = '#2a1722'; x.font = '600 26px Anek, sans-serif'; x.fillText(initials(p), cx, cy + 9); } } x.restore();
+    const cx = l + NW / 2, cy = y + PIC / 2, masked = hide && living(p); x.save(); x.beginPath(); x.arc(cx, cy, PIC / 2, 0, 7); x.fillStyle = living(p) ? INKS[sideOf(p)] : '#fff'; x.strokeStyle = INKS[sideOf(p)]; x.fill();
+    if (img[p.id]) { x.clip(); x.drawImage(img[p.id], cx - PIC / 2, y, PIC, PIC); } else { if (!living(p)) { x.lineWidth = 2; x.stroke(); } if (!masked) { x.fillStyle = living(p) ? '#fff' : INKS[sideOf(p)]; x.font = '600 26px Anek, sans-serif'; x.fillText(initials(p), cx, cy + 9); } } x.restore();
     x.font = '600 15px Anek, sans-serif'; const lines = []; (masked ? T('living') : p.n).split(' ').forEach(w => { const s = lines.length ? lines[lines.length - 1] + ' ' + w : w; if (lines.length && x.measureText(s).width <= NW) lines[lines.length - 1] = s; else lines.push(w); });
     x.fillStyle = '#fff'; x.fillRect(l, y + PIC + 5, NW, Math.min(2, lines.length) * 17 + 2); x.fillStyle = '#2a1722'; lines.slice(0, 2).forEach((s, i) => x.fillText(i === 1 && lines.length > 2 ? s + '…' : s, cx, y + PIC + 20 + i * 17, NW));
     if (!masked) { x.fillStyle = '#6d5a66'; x.font = '400 13px Anek, sans-serif'; x.fillText(span(p), cx, y + PIC + 20 + Math.min(2, lines.length) * 17); }

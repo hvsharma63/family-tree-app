@@ -22,6 +22,16 @@ const ageOf = p => { if (!living(p) || !p.b || p.ba) return null; const [y, m, d
 const okDate = s => { if (!s) return true; const [y, m, d] = s.split('-').map(Number); if (!(y >= 1000 && y <= YEAR())) return false; if (!m) return true; const t = new Date(y, m - 1, d); return t.getMonth() === m - 1 && t.getDate() === d && t <= new Date(); };
 const spot = name => { if (!name) return null; const k = name.trim().toLowerCase(), all = { ...PLACES, ...db.places }, hit = Object.keys(all).find(x => x.toLowerCase() === k); return hit ? all[hit] : null; };
 
+// Which side of the family someone is on, seen from "me": f father's, m mother's, o my own, p by marriage.
+let sides = {};
+function findSides() {
+  sides = {}; const me = P(db.me), near = p => [...parents(p), ...unionsOf(p.id).flatMap(u => [P(mate(u, p.id)), ...kids(u.id)])].filter(Boolean);
+  const own = [me, ...siblings(me)]; while (own.length) { const p = own.pop(); if (sides[p.id]) continue; sides[p.id] = 'o'; own.push(...unionsOf(p.id).flatMap(u => kids(u.id))); }
+  const [a, b] = parents(me), dad = a && (a.g === 'f' && b ? b : a.g === 'f' ? null : a), mum = [a, b].find(x => x && x !== dad);
+  const spread = (from, tag, not) => { const q = from ? [from] : []; while (q.length) { const p = q.pop(); if (sides[p.id] || p === not) continue; sides[p.id] = tag; q.push(...near(p)); } }; spread(dad, 'f', mum); spread(mum, 'm', dad);
+}
+const sideOf = p => sides[p.id] || 'p';
+
 /* ---------- changes and undo ---------- */
 function change(msg, fn) { past.push({ at: Date.now(), msg, db: clone(db) }); if (past.length > 30) past.shift(); fn(); save(); }
 function undoTo(i) { if (!past[i]) return; db = past[i].db; past.length = i; save(); }
@@ -68,13 +78,13 @@ function upcoming(now = new Date()) { // each yearly date once, soonest first
 }
 
 /* ---------- tree layout ---------- */
-const NW = 108, NH = 132, PIC = 70, PG = 14, BG = 28, GG = 60;
+const NW = 108, NH = 132, PIC = 70, PG = 14, BG = 28, GG = 74;
 function closeTo(id) { // parents, grandparents, brothers and sisters, partners, children
   const s = new Set([id]), p = P(id), up = parents(p); up.forEach(x => { s.add(x.id); parents(x).forEach(g => s.add(g.id)); }); siblings(p).forEach(x => s.add(x.id));
   unionsOf(id).forEach(u => { if (mate(u, id)) s.add(mate(u, id)); kids(u.id).forEach(k => s.add(k.id)); }); return s;
 }
 function layout(focus, everyone, ghosts = true) {
-  const vis = everyone ? new Set(db.people.map(p => p.id)) : closeTo(focus);
+  findSides(); const vis = everyone ? new Set(db.people.map(p => p.id)) : closeTo(focus);
   const ppl = db.people.filter(p => vis.has(p.id)), par = {}; ppl.forEach(p => par[p.id] = p.par);
   const uns = db.unions.map(u => ({ ...u, a: vis.has(u.a) ? u.a : null, b: vis.has(u.b) ? u.b : null, hid: (u.a && !vis.has(u.a)) || (u.b && !vis.has(u.b)) }));
   const ghost = (kind, of) => { const id = 'g-' + kind + '-' + of; ppl.push({ id, n: T('add' + kind), ghost: kind, of }); return id; };
@@ -117,11 +127,11 @@ function layout(focus, everyone, ghosts = true) {
   const top = Math.min(...Object.values(g)), y = id => (g[id] - top) * (NH + GG), lanes = {}, paths = [];
   live.forEach(u => {
     const both = u.a in g && u.b in g, one = u.a in g ? u.a : u.b, y0 = y(one), x = ux(u), c = ch[u.id], my = y0 + PIC / 2;
-    if (both) { const l = Math.min(px(u.a), px(u.b)), r = Math.max(px(u.a), px(u.b)); paths.push({ d: `M${l + PIC / 2} ${my}H${r - PIC / 2}`, dash: !!u.end }); }
-    if (!c.length) return; const n = lanes[y0] = (lanes[y0] || 0) + 1, bus = y0 + NH + 18 + (n % 3) * 11;
-    c.forEach(k => paths.push({ d: `M${x} ${both ? my : y0 + NH}V${bus}H${px(k.id)}V${y(k.id)}`, dash: !!k.adopted }));
+    if (both) { const l = Math.min(px(u.a), px(u.b)), r = Math.max(px(u.a), px(u.b)); paths.push({ d: `M${l + PIC / 2} ${my}H${r - PIC / 2}`, dash: !!u.end, side: sideOf(P(u.a) || P(u.b) || P(focus)) }); }
+    if (!c.length) return; const n = lanes[y0] = (lanes[y0] || 0) + 1, bus = y0 + NH + 30 + (n % 3) * 11;
+    c.forEach(k => { const kx = px(k.id), dx = kx - x, r = Math.min(16, Math.abs(dx) / 2), e = Math.sign(dx), s = `M${x} ${both ? my : y0 + NH}V`; paths.push({ d: Math.abs(dx) < 1 ? s + y(k.id) : `${s}${bus - r}Q${x} ${bus} ${x + e * r} ${bus}H${kx - e * r}Q${kx} ${bus} ${kx} ${bus + r}V${y(k.id)}`, dash: !!k.adopted, side: sideOf(k) }); });
   });
-  return { nodes: ppl.map(p => ({ p, x: px(p.id) - NW / 2, y: y(p.id) })), paths, w: Math.max(...flat.map(b => b.x + b.w)), h: Math.max(...ppl.map(p => y(p.id))) + NH };
+  return { nodes: ppl.map(p => ({ p, x: px(p.id) - NW / 2, y: y(p.id) })), paths, rows: [...new Set(Object.values(g))].sort((a, b) => a - b).map(v => ({ y: (v - top) * (NH + GG), n: v - g[focus] })), w: Math.max(...flat.map(b => b.x + b.w)), h: Math.max(...ppl.map(p => y(p.id))) + NH };
 }
 
 /* ---------- GEDCOM, the file other family tree apps read ---------- */
