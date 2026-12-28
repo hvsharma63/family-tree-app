@@ -27,8 +27,34 @@ const TEXT = {
   badfile: ['That file is not a family tree backup.', 'यह फ़ाइल बैकअप नहीं है।'], restored: ['Backup restored', 'बैकअप वापस आ गया'], sharefail: ['Could not share the file.', 'फ़ाइल साझा नहीं हो सकी।'], savefail: ['Could not save to this phone. Free some space and try again.', 'इस फ़ोन में सहेजा नहीं जा सका। जगह खाली करके फिर कोशिश करें।'], badphoto: ['That photo could not be opened.', 'यह फ़ोटो नहीं खुल सकी।'], startnew: ['Start a new tree', 'नया वृक्ष शुरू करें'], newsub: ['Save a backup first if you want to keep this one', 'इसे रखना हो तो पहले बैकअप सहेजें'], everyone: ['Everyone', 'सभी'],
   side_f: ['Father’s side', 'पिता का पक्ष'], side_m: ['Mother’s side', 'माता का पक्ष'], side_o: ['My own', 'मेरा परिवार'], side_p: ['By marriage', 'विवाह से जुड़े'],
   gen_3: ['Great-grandparents', 'परदादा-परनाना की पीढ़ी'], gen_2: ['Grandparents', 'दादा-नाना की पीढ़ी'], gen_1: ['Parents', 'माता-पिता की पीढ़ी'], gen0: ['Same generation', 'यही पीढ़ी'], gen1: ['Children', 'बच्चों की पीढ़ी'], gen2: ['Grandchildren', 'नाती-पोतों की पीढ़ी'],
+  viewas: ['View as', 'किसकी नज़र से देखें'], viewassub: ['Pick who you are. Colours, sides and family words then follow that person. The tree itself does not change.', 'चुनें कि आप कौन हैं। रंग, पक्ष और रिश्तों के नाम उसी व्यक्ति के हिसाब से दिखेंगे। वृक्ष में कुछ नहीं बदलेगा।'], viewingas: ['Viewing as {0}', '{0} की नज़र से'], viewas1: ['View as {0}', '{0} की नज़र से देखें'], viewback: ['Back to {0}', '{0} पर लौटें'],
+  related: ['How are we related?', 'हमारा रिश्ता क्या है?'], compare: ['Compare two people', 'दो लोगों का रिश्ता देखें'], person1: ['First person', 'पहला व्यक्ति'], person2: ['Second person', 'दूसरा व्यक्ति'], steps: ['Step by step', 'कदम दर कदम'], picktwo: ['Pick two different people.', 'दो अलग लोग चुनें।'],
+  nolink: ['Not linked to you in this tree', 'इस वृक्ष में आपसे कोई रिश्ता नहीं जुड़ा'], nolink2: ['Not linked to {0} in this tree', 'इस वृक्ष में {0} से कोई रिश्ता नहीं जुड़ा'], sameperson: ['The same person', 'वही व्यक्ति'], alsorel: ['Also {0}', 'साथ ही {0}'],
+  elder_m: ['elder', 'बड़े'], elder_f: ['elder', 'बड़ी'], younger_m: ['younger', 'छोटे'], younger_f: ['younger', 'छोटी'], half_m: ['half-', 'सौतेले'], half_f: ['half-', 'सौतेली'], former_m: ['former', 'पूर्व'], former_f: ['former', 'पूर्व'],
+  halfF: ['same father, different mother', 'पिता एक, माता अलग'], halfM: ['same mother, different father', 'माता एक, पिता अलग'], sameF: ['same father', 'पिता एक'], sameM: ['same mother', 'माता एक'],
   indays: ['In {0} days', '{0} दिन में'], turnson: ['Turns {0} on {1}', '{1} को {0} वर्ष के होंगे'], onday: ['{0}, {1}', '{0}, {1}'], gens: ['{0} people, {1} generations', '{0} लोग, {1} पीढ़ियाँ'],
   nbirth: ['It is {0}’s birthday today', 'आज {0} का जन्मदिन है'], ndeath: ['Remembering {0} today', 'आज {0} की पुण्यतिथि है'], nwed: ['It is {0}’s wedding anniversary today', 'आज {0} की विवाह की सालगिरह है']
+};
+// Family words, as [English, Hindi, which of के, की, का goes before it]. The letters are explained in kin.js.
+const STEPS = {
+  F: ['father', 'पिता', 'के'], M: ['mother', 'माता', 'की'], P: ['parent', 'अभिभावक', 'के'], s: ['son', 'बेटा', 'का'], d: ['daughter', 'बेटी', 'की'], c: ['child', 'संतान', 'की'],
+  B: ['brother', 'भाई', 'के'], S: ['sister', 'बहन', 'की'], X: ['sibling', 'भाई या बहन', 'के'], H: ['husband', 'पति', 'के'], W: ['wife', 'पत्नी', 'की'], Q: ['partner', 'जीवनसाथी', 'के']
+};
+// After the letters: + elder, - younger, ? not known.
+const KIN = {
+  FF: ['dada', 'दादा', 'के'], FM: ['dadi', 'दादी', 'की'], MF: ['nana', 'नाना', 'के'], MM: ['nani', 'नानी', 'की'], FFF: ['pardada', 'परदादा', 'के'], FFM: ['pardadi', 'परदादी', 'की'], MFF: ['parnana', 'परनाना', 'के'], MFM: ['parnani', 'परनानी', 'की'],
+  'FB+': ['tau', 'ताऊ', 'के'], 'FB-': ['chacha', 'चाचा', 'के'], 'FB?': ['chacha or tau', 'चाचा या ताऊ', 'के'], 'FBW+': ['tai', 'ताई', 'की'], 'FBW-': ['chachi', 'चाची', 'की'], 'FBW?': ['chachi or tai', 'चाची या ताई', 'की'],
+  FS: ['bua', 'बुआ', 'की'], FSH: ['phupha', 'फूफा', 'के'], MB: ['mama', 'मामा', 'के'], MBW: ['mami', 'मामी', 'की'], MS: ['mausi', 'मौसी', 'की'], MSH: ['mausa', 'मौसा', 'के'],
+  FBs: ['cousin brother', 'चचेरे भाई', 'के'], FBd: ['cousin sister', 'चचेरी बहन', 'की'], FSs: ['cousin brother', 'फुफेरे भाई', 'के'], FSd: ['cousin sister', 'फुफेरी बहन', 'की'], MBs: ['cousin brother', 'ममेरे भाई', 'के'], MBd: ['cousin sister', 'ममेरी बहन', 'की'], MSs: ['cousin brother', 'मौसेरे भाई', 'के'], MSd: ['cousin sister', 'मौसेरी बहन', 'की'],
+  Bs: ['bhatija', 'भतीजा', 'का'], Bd: ['bhatiji', 'भतीजी', 'की'], Ss: ['bhanja', 'भांजा', 'का'], Sd: ['bhanji', 'भांजी', 'की'],
+  ss: ['pota', 'पोता', 'का'], sd: ['poti', 'पोती', 'की'], ds: ['nati', 'नाती', 'के'], dd: ['natin', 'नातिन', 'की'], sss: ['parpota', 'परपोता', 'का'], ssd: ['parpoti', 'परपोती', 'की'],
+  'BW+': ['bhabhi', 'भाभी', 'की'], 'SH+': ['jija', 'जीजा', 'के'], 'SH-': ['bahnoi', 'बहनोई', 'के'], 'SH?': ['bahnoi', 'बहनोई', 'के'], sW: ['bahu', 'बहू', 'की'], dH: ['damad', 'दामाद', 'के'],
+  sWF: ['samdhi', 'समधी', 'के'], sWM: ['samdhan', 'समधन', 'की'], dHF: ['samdhi', 'समधी', 'के'], dHM: ['samdhan', 'समधन', 'की'],
+  HF: ['sasur', 'ससुर', 'के'], HM: ['saas', 'सास', 'की'], WF: ['sasur', 'ससुर', 'के'], WM: ['saas', 'सास', 'की'], QF: ['sasur', 'ससुर', 'के'], QM: ['saas', 'सास', 'की'],
+  'HB+': ['jeth', 'जेठ', 'के'], 'HB-': ['devar', 'देवर', 'के'], 'HB?': ['jeth or devar', 'जेठ या देवर', 'के'], 'HBW+': ['jethani', 'जेठानी', 'की'], 'HBW-': ['devrani', 'देवरानी', 'की'], 'HBW?': ['jethani or devrani', 'जेठानी या देवरानी', 'की'], HS: ['nanad', 'ननद', 'की'], HSH: ['nandoi', 'ननदोई', 'के'],
+  WB: ['sala', 'साले', 'के'], WBW: ['salhaj', 'सलहज', 'की'], WS: ['sali', 'साली', 'की'], WSH: ['sadhu', 'साढ़ू', 'के'],
+  FW: ['stepmother', 'सौतेली माँ', 'की'], MH: ['stepfather', 'सौतेले पिता', 'के'], Hs: ['stepson', 'सौतेला बेटा', 'का'], Ws: ['stepson', 'सौतेला बेटा', 'का'], Hd: ['stepdaughter', 'सौतेली बेटी', 'की'], Wd: ['stepdaughter', 'सौतेली बेटी', 'की'],
+  FWs: ['stepbrother', 'सौतेले भाई', 'के'], MHs: ['stepbrother', 'सौतेले भाई', 'के'], FWd: ['stepsister', 'सौतेली बहन', 'की'], MHd: ['stepsister', 'सौतेली बहन', 'की']
 };
 let LANG = 'en';
 const T = (k, ...a) => (TEXT[k] ? TEXT[k][LANG === 'hi' ? 1 : 0] : k).replace(/\{(\d)\}/g, (_, i) => a[i]);

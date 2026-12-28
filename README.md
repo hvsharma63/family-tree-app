@@ -17,6 +17,8 @@ An Android app to map your family: who everyone is, how they are related, and wh
 
 - **Tree:** starts with you and grows as you add relatives. It handles remarriage, separation, adoption, half-siblings and single parents.
 - **Family sides:** your father's side, your mother's side, your own family and relatives by marriage each have their own colour and Indian pattern.
+- **View as:** pick who you are, and the colours and family words follow that person. The tree itself does not change.
+- **How are we related?** Family words such as mama, bua or devar, each with a plain explanation, for you or any two people.
 - **Profiles:** photo, dates, work, education, gotra, native village, kuldevi or kuldevta, languages and phone number.
 - **Birthdays and anniversaries:** what is coming up, with optional reminders at 9 in the morning.
 - **Timeline:** births, weddings, moves, studies and work, for everyone or one person.
@@ -44,6 +46,7 @@ Plain HTML, CSS and JavaScript, packaged for Android with [Capacitor](https://ca
 | Path | What it holds |
 |---|---|
 | `www/js/model.js` | The family itself: relationships, undo, tree layout, GEDCOM |
+| `www/js/kin.js` | How two people are related, and the family words |
 | `www/js/app.js` | The screens and movement |
 | `www/js/device.js` | Saving, sharing, reminders, picture and PDF |
 | `www/js/text.js` | Every word in the app, in English and Hindi |
@@ -59,6 +62,12 @@ python -m http.server 8732 --directory www
 ```
 
 Then open <http://localhost:8732>. Reminders only work in the installed app.
+
+### Check the relationship words
+
+```sh
+node test/kin.cjs
+```
 
 ### Build the APK
 

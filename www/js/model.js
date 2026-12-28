@@ -3,11 +3,13 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0)
 const clone = o => JSON.parse(JSON.stringify(o));
 const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const YEAR = () => new Date().getFullYear();
-let db = null, photos = {}, past = [], prefs = { lang: null, remind: false };
+let db = null, photos = {}, past = [], prefs = { lang: null, remind: false, view: null };
 
 const P = id => db.people.find(p => p.id === id), U = id => db.unions.find(u => u.id === id);
 const yr = s => +String(s || '').slice(0, 4) || null;
 const first = p => p.n.split(' ')[0];
+// Whoever this phone is viewing the tree as. The tree still belongs to db.me, and this is never saved in it.
+const viewer = () => P(prefs.view) ? prefs.view : db.me;
 const unionsOf = id => db.unions.filter(u => u.a === id || u.b === id);
 const mate = (u, id) => u.a === id ? u.b : u.a;
 const byBirth = (a, b) => (yr(a.b) || 9999) - (yr(b.b) || 9999);
@@ -22,12 +24,12 @@ const ageOf = p => { if (!living(p) || !p.b || p.ba) return null; const [y, m, d
 const okDate = s => { if (!s) return true; const [y, m, d] = s.split('-').map(Number); if (!(y >= 1000 && y <= YEAR())) return false; if (!m) return true; const t = new Date(y, m - 1, d); return t.getMonth() === m - 1 && t.getDate() === d && t <= new Date(); };
 const spot = name => { if (!name) return null; const k = name.trim().toLowerCase(), all = { ...PLACES, ...db.places }, hit = Object.keys(all).find(x => x.toLowerCase() === k); return hit ? all[hit] : null; };
 
-// Which side of the family someone is on, seen from "me": f father's, m mother's, o my own, p by marriage.
+// Which side of the family someone is on, seen from whoever is viewing: f father's, m mother's, o my own, p by marriage.
 let sides = {};
 function findSides() {
-  sides = {}; const me = P(db.me), near = p => [...parents(p), ...unionsOf(p.id).flatMap(u => [P(mate(u, p.id)), ...kids(u.id)])].filter(Boolean);
+  sides = {}; const me = P(viewer()), near = p => [...parents(p), ...(p.par ? kids(p.par) : []), ...unionsOf(p.id).flatMap(u => [P(mate(u, p.id)), ...kids(u.id)])].filter(Boolean);
   const own = [me, ...siblings(me)]; while (own.length) { const p = own.pop(); if (sides[p.id]) continue; sides[p.id] = 'o'; own.push(...unionsOf(p.id).flatMap(u => kids(u.id))); }
-  const [a, b] = parents(me), dad = a && (a.g === 'f' && b ? b : a.g === 'f' ? null : a), mum = [a, b].find(x => x && x !== dad);
+  const [a, b] = parents(me), swap = a && (a.g === 'f' || (b?.g === 'm' && a.g !== 'm')), dad = swap ? b : a, mum = swap ? a : b;
   const spread = (from, tag, not) => { const q = from ? [from] : []; while (q.length) { const p = q.pop(); if (sides[p.id] || p === not) continue; sides[p.id] = tag; q.push(...near(p)); } }; spread(dad, 'f', mum); spread(mum, 'm', dad);
 }
 const sideOf = p => sides[p.id] || 'p';
