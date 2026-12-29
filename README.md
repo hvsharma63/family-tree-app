@@ -15,6 +15,8 @@ An Android app to map your family: who everyone is, how they are related, and wh
 
 ## What it does
 
+**View as** and **How are we related?** are in the browser version. They are not in the Android download yet.
+
 - **Tree:** starts with you and grows as you add relatives. It handles remarriage, separation, adoption, half-siblings and single parents.
 - **Family sides:** your father's side, your mother's side, your own family and relatives by marriage each have their own colour and Indian pattern.
 - **View as:** pick who you are, and the colours and family words follow that person. The tree itself does not change.
