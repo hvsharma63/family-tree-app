@@ -2,7 +2,7 @@
 
 An Android app to map your family: who everyone is, how they are related, and where their lives took them. It is made for Indian families first, in English and Hindi, and it needs no login.
 
-**[Download the app](https://github.com/hvsharma63/family-tree-app/releases/download/trial-2/family-tree.apk)** (Android 6.0 or newer, 3.6 MB) · [Website](https://hvsharma63.github.io/family-tree-app/) · [Try it in your browser](https://hvsharma63.github.io/family-tree-app/www/)
+**[Download the app](https://github.com/hvsharma63/family-tree-app/releases/download/trial-3/family-tree.apk)** (Android 6.0 or newer, 3.6 MB) · [Website](https://hvsharma63.github.io/family-tree-app/) · [Try it in your browser](https://hvsharma63.github.io/family-tree-app/www/)
 
 <p>
 <img src="site/shots/tree.webp" width="24%" alt="Tree">
@@ -14,8 +14,6 @@ An Android app to map your family: who everyone is, how they are related, and wh
 > This is a trial version. It has been tested in a browser at phone size, but not yet confirmed on real phones. Save a backup of anything you want to keep.
 
 ## What it does
-
-**View as** and **How are we related?** are in the browser version. They are not in the Android download yet.
 
 - **Tree:** starts with you and grows as you add relatives. It handles remarriage, separation, adoption, half-siblings and single parents.
 - **Family sides:** your father's side, your mother's side, your own family and relatives by marriage each have their own colour and Indian pattern.
@@ -39,7 +37,7 @@ There is no account, no server, no ads and no tracking. The family you enter is 
 2. Allow installs from your browser when Android asks.
 3. Play Protect may warn you, because the app is not on the Play Store.
 
-Each trial version is signed with a temporary key, so a new one will not install over an old one. Save a backup, uninstall the old version, install the new one, then restore.
+Trial 3 will not install over trial 2 or older, because those used temporary keys. Uninstalling deletes the family you entered, so first save a backup from **Settings** and check that you can find the file. Then uninstall the old version, install the new one and restore. Later trial versions use the same key as trial 3 and can install over it.
 
 ## How it is built
 
